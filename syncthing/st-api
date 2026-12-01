@@ -15,6 +15,6 @@ fi
 [[ -f "$H/config.xml" ]] || { echo "No encuentro config.xml de Syncthing (usa --home DIR o STHOME)" >&2; exit 1; }
 [[ $# -ge 2 ]] || { sed -n '2,7p' "$0"; exit 1; }
 K=$(grep -oP '(?<=<apikey>)[^<]+' "$H/config.xml")
-A=$(sed -n '/<gui /,/<\/gui>/p' "$H/config.xml" | grep -oP '(?<=<address>)[^<]+' | head -1)
+A=$(sed -n '/<gui[ >]/,/<\/gui>/p' "$H/config.xml" | grep -oP '(?<=<address>)[^<]+' | head -1)
 curl -sf -X "$1" -H "X-API-Key: $K" -H 'Content-Type: application/json' "http://$A$2" ${3:+-d "$3"} \
   || { echo "ERROR $1 $2" >&2; exit 1; }
