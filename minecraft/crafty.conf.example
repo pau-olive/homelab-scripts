@@ -1,0 +1,3 @@
+# Copia como ~/.config/crafty.conf (chmod 600)
+CRAFTY_URL=https://localhost:8443
+CRAFTY_TOKEN=pega-aqui-el-token-de-api

@@ -1,0 +1,5 @@
+# Copia como ~/.config/ionos-ddns.conf (chmod 600). --init rellena los dos IDs.
+IONOS_API_KEY=prefijo.secreto
+IONOS_DOMAIN=ejemplo.com
+IONOS_ZONE_ID=
+IONOS_RECORD_ID=

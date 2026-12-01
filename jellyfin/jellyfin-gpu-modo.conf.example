@@ -1,0 +1,11 @@
+# Copia como ~/.config/media-transcode/config
+JELLYFIN_API=http://127.0.0.1:8096
+# Fichero con una API key de Jellyfin (Panel -> Claves de API)
+JELLYFIN_KEY_FILE=$HOME/.config/media-transcode/jellyfin.key
+JELLYFIN_CONTAINER=jellyfin
+# Host al que rffmpeg manda ffmpeg por SSH (el nodo GPU, o la puerta del túnel que llega a él)
+RF_HOST=172.17.0.1
+RF_NOMBRE=nodo-gpu
+# URL de salud del nodo GPU: debe responder "ok ..." cuando puede transcodificar
+NODO_SALUD_URL=http://127.0.0.1:18891/salud-media
+TIMER_UNIT=jellyfin-gpu-modo.timer

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# st-estado - resumen rápido de Syncthing: dispositivos conectados y estado de cada carpeta.
+# Uso: st-estado [--home DIR]     (mismas opciones que st-api)
+set -euo pipefail
+S="$(dirname "$0")/st-api"
+"$S" "$@" GET /rest/system/connections | python3 -c '
+import sys, json
+for k, v in json.load(sys.stdin)["connections"].items():
+    print("dispositivo", k[:7], "conectado" if v["connected"] else "NO conectado", v.get("address") or "", v.get("type") or "")'
+for f in $("$S" "$@" GET /rest/config/folders | python3 -c 'import sys, json; print(" ".join(x["id"] for x in json.load(sys.stdin)))'); do
+  "$S" "$@" GET "/rest/db/status?folder=$f" | F="$f" python3 -c '
+import sys, json, os
+s = json.load(sys.stdin)
+print("carpeta {}: {} | local {} ficheros, {} MB | global {} ficheros | pendiente {} ficheros".format(
+    os.environ["F"], s["state"], s["localFiles"], s["localBytes"] // 2**20, s["globalFiles"], s["needFiles"]))'
+done

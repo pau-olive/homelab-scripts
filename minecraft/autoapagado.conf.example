@@ -1,0 +1,9 @@
+# Copia como ~/.config/autoapagado.conf (chmod 600). CRAFTY_URL y CRAFTY_TOKEN van en ~/.config/crafty.conf
+SERVER_ID=00000000-0000-0000-0000-000000000000
+IDLE_MINUTES=15
+RCON_HOST=127.0.0.1
+RCON_PORT=25575
+RCON_PASSWORD=cambia-esta-contrasena
+# Si el RCON solo es accesible dentro del contenedor de Crafty:
+#RCON_DOCKER=crafty-container
+#RCON_DOCKER_PYTHON=/crafty/.venv/bin/python3

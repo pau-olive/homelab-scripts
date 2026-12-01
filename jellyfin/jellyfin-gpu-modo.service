@@ -1,0 +1,9 @@
+# Copia a ~/.config/systemd/user/ (o a /etc/systemd/system/ con User=) y ajusta la ruta del script.
+[Unit]
+Description=Jellyfin: transcodificar en el nodo GPU (rffmpeg/NVENC) o en local (QSV)
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/homelab-scripts/jellyfin/jellyfin-gpu-modo.sh auto
+TimeoutStartSec=60

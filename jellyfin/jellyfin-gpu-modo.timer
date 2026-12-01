@@ -1,0 +1,10 @@
+[Unit]
+Description=Jellyfin: comprobar cada 20 s si el nodo GPU puede transcodificar
+
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=20
+AccuracySec=2
+
+[Install]
+WantedBy=timers.target

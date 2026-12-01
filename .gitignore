@@ -1,0 +1,7 @@
+# Configuración local, claves y estado
+*.conf
+!*.conf.example
+config.psd1
+pcs-clonados/carpeta-sshfs/claves/
+*.log
+sidchg64*.exe
